@@ -1,0 +1,16 @@
+[
+  {
+    "store": "A",
+    "sku": "0241",
+    "item": "Brush pen",
+    "price": "2.90",
+    "case_size": "36"
+  },
+  {
+    "store": "B",
+    "sku": "0170",
+    "item": "Graph pad",
+    "price": "7.95",
+    "case_size": "24"
+  }
+]

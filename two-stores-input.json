@@ -1,0 +1,6 @@
+{
+  "keyFields": "store,sku",
+  "csvOne": "store,sku,item,price,case_size\nA,0042,Notebook,4.50,\nA,0170,Graph pad,8.40,12\nA,0241,Brush pen,2.90,",
+  "csvTwo": "store,sku,item,price,case_size\nA,0170,Graph pad,8.10,12\nA,0241,Brush pen,,36\nB,0170,Graph pad,7.95,24",
+  "masterCsv": "store,sku,price\nA,0042,4.70"
+}
