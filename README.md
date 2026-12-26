@@ -6,6 +6,17 @@ This small regression test exercises both situations. It also catches an existin
 
 [Supplier A](supplier-a.csv) · [Supplier B](supplier-b.csv) · [Existing catalog](master.csv) · [Expected new records](NEW.json) · [Audit by source line](AUDIT.csv)
 
+## Check your own CSV files
+
+[KeyAudit](KEYAUDIT.md) is a small MIT-licensed command-line tool for checking keys in one or two CSV files and an optional master. It supports composite keys, reports source lines and hides raw cell values by default. It runs locally with Python 3.9+ and no dependencies.
+
+```sh
+python3 -I keyaudit.py supplier-a.csv supplier-b.csv -k sku --master master.csv --fail-on never
+python3 -I -B test_keyaudit.py
+```
+
+[Guide](KEYAUDIT.md) · [Source](keyaudit.py) · [Tests](test_keyaudit.py) · [License scope](LICENSE-KeyAudit.txt)
+
 ## Reproduce the result
 
 Download and extract this repository. Run the following commands in the extracted directory with Python 3.9 or later. The [verifier](verify.py) uses the standard library and reads only the eight included data files. It makes no requests, changes no files, needs no key and cannot start a paid run.
@@ -58,4 +69,4 @@ The [expected two-store export](two-stores-expected.json) contains exactly `A,02
 - [Check keys in one or two CSVs locally](https://merge-review.weipengliu.chatgpt.site/csv-key-check/). This free tool finds conflicts in a browser without sending CSV rows to a server.
 - [Merge Review on Apify](https://apify.com/weipeng_data/dataset-merge-review) is an optional hosted tool for CSV, JSON and Apify datasets. A completed packet costs USD 0.49, including successful examples and zero-new results. Check the current price and storage settings before running it.
 
-This repository is a test fixture for exact strings and one-line records. The hosted application is separate. Keep customer records and tokens out of public issues. The example and verifier were developed with AI assistance.
+The original verifier checks the fixed, single-line sample. KeyAudit also accepts quoted multiline fields. The hosted application is separate. Keep customer records and tokens out of public issues. The example and verifier were developed with AI assistance.
